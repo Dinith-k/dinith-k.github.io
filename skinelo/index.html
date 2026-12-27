@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skincare Scanner and Ingredient Checker App | Skinelo</title>
+<meta name="description" content="Photograph the ingredient list on a cream and read in plain words what is in it. With your own avoid list, a skincare routine and the UV index.">
+<link rel="canonical" href="https://dinith-k.github.io/skinelo/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Aplogon">
+<meta property="og:title" content="Skinelo: read what is in your skincare">
+<meta property="og:description" content="Photograph the ingredient list on a cream and read in plain words what is in it.">
+<meta property="og:url" content="https://dinith-k.github.io/skinelo/">
+<meta property="og:image" content="https://dinith-k.github.io/skinelo/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A jar of cream with a strip of coloured pieces, one for each ingredient">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png" type="image/png"><link rel="stylesheet" href="../style.css">
+<style>
+:root{--tint:#28654a;--mine:#7a2e5a;--on:#151b17;--soft:#5d6962;--from:#fbfdfb;--to:#dcebe1;--plate:#fff;--edge:#cfddd4}
+@media (prefers-color-scheme:dark){:root{--tint:#82e0b0;--mine:#a3487a;--on:#f6f7f8;--soft:#a9aeb6;--from:#26282d;--to:#1b2f27;--plate:#17181b;--edge:#3a3d44}}
+.name{font-size:28px;font-weight:700;line-height:1.2;margin:0}
+.stage{display:grid;gap:10px 30px;align-items:center;background:linear-gradient(150deg,var(--from),var(--to));color:var(--on);border-radius:22px;padding:26px 22px 24px;margin:0 0 18px}
+.stage h1{font-family:ui-serif,"New York",Georgia,serif;font-size:34px;line-height:1.12;margin:0 0 10px;text-wrap:balance}
+.stage p{color:var(--soft);margin:0}
+.stage .soon{color:var(--tint);font-size:15px;font-weight:600;margin-top:14px}
+.stage img{display:block;width:100%;max-width:300px;height:auto;margin:0 auto}
+.label{grid-column:1/-1;background:var(--plate);border-radius:16px;padding:14px 16px 16px;margin-top:6px}
+.label .what{font-size:14px}
+.strip{display:flex;align-items:flex-end;gap:5px;height:66px;margin:6px 0 10px}
+.strip button{flex:1;min-width:0;height:48px;padding:0;border:0;border-radius:9px;cursor:pointer;transition:height .25s cubic-bezier(.2,.8,.2,1);animation:drop .55s cubic-bezier(.2,.9,.3,1.1) both}
+.strip button.mine{background:var(--mine)!important}
+.strip button[aria-pressed=true]{height:62px}
+.strip button:focus-visible{outline:3px solid var(--tint);outline-offset:3px}
+.strip button:nth-child(2){animation-delay:.07s}.strip button:nth-child(3){animation-delay:.14s}.strip button:nth-child(4){animation-delay:.21s}.strip button:nth-child(5){animation-delay:.28s}
+@keyframes drop{from{transform:translateY(-14px)}to{transform:none}}
+.label output{display:block;min-height:3.1em}
+.label output b{display:block;color:var(--on)}
+.label output span{color:var(--soft);font-size:16px}
+@media (prefers-reduced-motion:reduce){.strip button{animation:none;transition:none}}
+@media (min-width:680px){.stage{grid-template-columns:1fr 290px;padding:34px}.stage h1{font-size:42px}.label output{min-height:2.8em}}
+ol{padding-left:24px}
+li{margin:6px 0}
+h3{font-size:17px;margin:18px 0 2px}
+h3+p{margin-top:2px}
+.from{color:var(--sec);font-size:14px;margin-top:-8px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Skinelo: Skincare Scanner","alternateName":"Skinelo","url":"https://dinith-k.github.io/skinelo/","image":"https://dinith-k.github.io/skinelo/icon.png","operatingSystem":"Android 7.0 or later, iOS 15 or later","applicationCategory":"LifestyleApplication","description":"A skincare scanner that reads the ingredient list on a pack, says in plain words what each ingredient does and marks what you want to avoid.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Aplogon","url":"https://dinith-k.github.io/"}}</script></head>
+<body><main>
+<header><a href="../" class="logo-link" aria-label="Aplogon apps"><img class="logo" src="icon.png" alt="" width="52" height="52"></a><p class="name">Skinelo</p></header>
+<p class="meta">Skincare scanner and ingredient checker for Android and iPhone · by Aplogon</p>
+
+<div class="stage">
+<div>
+<h1>Read what is in your skincare</h1>
+<p>Photograph the ingredient list on a cream, a serum or a shampoo. Skinelo tells you in plain words what each ingredient does, and marks what you want to avoid.</p>
+<p class="soon">Coming to Google Play and the App Store</p>
+</div>
+<img src="jar.webp" width="800" height="640" alt="An open jar of white cream">
+<div class="label">
+<p class="what">An example. Each piece is one ingredient, in the order on the pack. Tap one.</p>
+<div class="strip" role="group" aria-label="Example ingredient list">
+<button type="button" style="background:#b9cedd" aria-pressed="false" aria-label="Aqua" data-text="Water. It is the base of most creams."></button>
+<button type="button" style="background:#9cc4c3" aria-pressed="false" aria-label="Glycerin" data-text="Holds water in the skin."></button>
+<button type="button" style="background:#dfbc85" aria-pressed="false" aria-label="Cetearyl Alcohol" data-text="A fatty alcohol that makes a cream thick. Not the drying kind."></button>
+<button type="button" class="mine" aria-pressed="true" aria-label="Parfum" data-text="Fragrance. In this example it is on your avoid list, so it stands out."></button>
+<button type="button" style="background:#c9b8dc" aria-pressed="false" aria-label="Tocopherol" data-text="Vitamin E. Keeps the oils in the cream fresh."></button>
+</div>
+<output aria-live="polite"><b>Parfum</b><span>Fragrance. In this example it is on your avoid list, so it stands out.</span></output>
+</div>
+</div>
+
+<section>
+<h2>What Skinelo does</h2>
+<ul>
+<li><strong>Reads the label.</strong> Point the camera at the printed list, choose a photo, or paste a list from an online shop. Names the app does not know are shown too, never left out.</li>
+<li><strong>Checks your own list.</strong> You choose what you want to avoid, for example fragrance, drying alcohol or sulfates.</li>
+<li><strong>Shows what authorities say.</strong> Ingredients that the EU does not allow in cosmetics, and product warnings of the EU, each with its source and date.</li>
+<li><strong>Keeps your skincare routine.</strong> Steps for morning and evening, reminders, a small skin diary, and a note before an opened product reaches its date.</li>
+<li><strong>Tells you about the sun.</strong> The UV index for a clear sky where you are, and which kind of sun cream to look for.</li>
+<li><strong>Explains skin topics.</strong> Pimples, dry skin, oily skin, redness and more, with links to the pages of skin doctors and health services.</li>
+</ul>
+<p><strong>Free:</strong> three labels with the full result, your own avoid list, looking up ingredients and the EU warnings. <strong>Skinelo Pro</strong>, a yearly or monthly plan, opens everything else. There are no ads and there is no account.</p>
+<p class="links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></p>
+</section>
+
+<section>
+<h2>How to scan an ingredient list</h2>
+<ol>
+<li>Look for the word “Ingredients” on the pack. On a small jar the list can be on the box or under a peel-off label.</li>
+<li>Open Scan and hold the phone so that the whole list is in the picture and sharp. Turn on the light in the app when it is dark, and tilt the pack a little if it shines.</li>
+<li>Take the photo. The app reads it on your phone.</li>
+<li>Compare the names with the pack, above all when you have an allergy. A bent or shiny pack can hide a word.</li>
+</ol>
+</section>
+
+<section>
+<h2>What the names on a label mean</h2>
+
+<h3>What does “Parfum” mean?</h3>
+<p>Fragrance. In the EU a pack has to say “parfum” or “aroma” for a scent or flavour mixture, and some scent ingredients also have to be named one by one. In the USA the word is usually “Fragrance”, and the maker does not have to say what is in it.</p>
+<p class="from">From: <a href="https://www.legislation.gov.uk/eur/2009/1223/article/19">Cosmetics Regulation 1223/2009, Article 19</a> · <a href="https://www.fda.gov/cosmetics/cosmetic-ingredients/fragrances-cosmetics">FDA, Fragrances in Cosmetics</a></p>
+
+<h3>Is Cetyl Alcohol the same as alcohol?</h3>
+<p>No. Cetyl, stearyl and cetearyl alcohol are fatty alcohols, and the FDA says that they act on the skin quite differently from ordinary alcohol. The ordinary kind is on a list as “Alcohol”, “Alcohol Denat.” or “SD Alcohol”. That is why a cream “without alcohol” can still have cetyl alcohol in it.</p>
+<p class="from">From: <a href="https://www.fda.gov/cosmetics/cosmetics-labeling-claims/alcohol-free">FDA, “Alcohol Free”</a></p>
+
+<h3>What does the open jar with “12M” mean?</h3>
+<p>Use it within 12 months after you first open it. In the EU this sign is needed on products that keep for more than 30 months unopened. Products that keep for a shorter time have a best-before date instead.</p>
+<p class="from">From: <a href="https://www.legislation.gov.uk/eur/2009/1223/article/19">Cosmetics Regulation 1223/2009, Article 19</a></p>
+
+<h3>Does the first ingredient matter most?</h3>
+<p>There is the most of it. In the EU the list goes from much to little, but everything below 1 % may stand in any order after that. So the end of a list does not tell you which of two ingredients there is more of. No list says how much exactly.</p>
+<p class="from">From: <a href="https://www.legislation.gov.uk/eur/2009/1223/article/19">Cosmetics Regulation 1223/2009, Article 19</a></p>
+
+<h3>In which order do I put on skincare?</h3>
+<p>The American Academy of Dermatology names this order: wash your face, then a medicine or treatment if you use one, then moisturiser and sun cream, then make-up. More products are not better.</p>
+<p class="from">From: <a href="https://www.aad.org/public/everyday-care/skin-care-basics/care/apply-skin-care-certain-order">American Academy of Dermatology</a></p>
+</section>
+
+<section>
+<h2>What Skinelo does not do</h2>
+<ul>
+<li><strong>It does not call a product safe or unsafe.</strong> “My match” counts how well the names fit your skin type and your list, and shows how it was counted.</li>
+<li><strong>It does not read barcodes.</strong> It reads the printed list, because a recipe can change while the barcode stays the same.</li>
+<li><strong>It does not know your skin.</strong> It is no medical advice. With an allergy or a skin problem that stays, ask a doctor or a pharmacist.</li>
+</ul>
+</section>
+
+<section>
+<h2>Help</h2>
+<ul>
+<li><strong>The camera stays black.</strong> Allow the camera for Skinelo in the settings of your phone. Choosing a photo and pasting a list work without it.</li>
+<li><strong>A reminder comes a few minutes late.</strong> Your phone may do that to save power.</li>
+<li><strong>The UV index is for the wrong place.</strong> Choose a city on the sun page.</li>
+<li><strong>I bought Pro and it is not on.</strong> Open Settings and tap Restore Purchases, signed in to the same store account you bought it with.</li>
+<li><strong>I want to cancel.</strong> On Android: Google Play, your picture, Payments &amp; subscriptions. On iPhone: Settings, your name, Subscriptions.</li>
+</ul>
+</section>
+
+<section>
+<h2>Support</h2>
+<p>A name that is read wrong, a wrong fact or a question? Write to <a href="mailto:apexfordinith@gmail.com">apexfordinith@gmail.com</a>.</p>
+</section>
+<footer><a href="../">All Aplogon apps</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a> · © 2026 Aplogon</footer>
+</main>
+<script>
+(function(){
+var pieces=document.querySelectorAll('.strip button'),name=document.querySelector('output b'),text=document.querySelector('output span');
+pieces.forEach(function(p){p.addEventListener('click',function(){
+pieces.forEach(function(q){q.setAttribute('aria-pressed',String(q===p))});
+name.textContent=p.getAttribute('aria-label');text.textContent=p.dataset.text;
+})});
+})();
+</script>
+</body></html>
